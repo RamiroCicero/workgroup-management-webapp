@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<script src="utils.js" charset="utf-8" defer></script>
+<script src="loginManagement.js" charset="utf-8" defer></script>
+<script src="registrationManagement.js" charset="utf-8" defer></script>
+<link rel="stylesheet" type="text/css" href="css/mystyle.css">
+</head>
+<body>
+
+	<form id="loginForm" action="#">
+		<img id="imgGruppiLavoro" src="GruppiDiLavoro.jpg">
+		<h1>GESTORE GRUPPI DI LAVORO</h1>
+		<h2>Login</h2>
+		<input type="text" name="username" placeholder="Username" required>
+		<input type="password" name="password" placeholder="Password" required>
+		<a href="#" class="registration-link" id="registration-link">REGISTRAZIONE</a>
+		<br></br> <input id="loginbutton" type="button" value="Login">
+		<p class=error-message id='error-message'></p>
+	</form>
+
+
+	<form id="registrationForm" action="#" style="display: none;">
+		<img id="imgGruppiLavoro" src="GruppiDiLavoro.jpg">
+		<h1>GESTORE GRUPPI DI LAVORO</h1>
+		<h2>Registrazione</h2>
+
+		<input id="name" type="text" name="name" placeholder="Nome" required />
+		<input id="surname" type="text" name="surname" placeholder="Cognome"
+			required /> <input id="usernameReg" type="text" name="usernameReg"
+			placeholder="Username" required /> <input id="email" type="email"
+			name="email" placeholder="E-mail" required /> <input
+			id="passwordReg" type="password" name="passwordReg"
+			placeholder="Password" required /> <input id="confirmPassword"
+			type="password" name="confirmPassword"
+			placeholder="Conferma Password" required /> <a href="#"
+			class="login-link" id="login-link">LOGIN</a> <br></br> <input
+			type="button" id="registrationbutton" value="Registrati">
+		<p class=error-message id="error-messageReg"></p>
+
+	</form>
+</body>
+
+
+
+</html>

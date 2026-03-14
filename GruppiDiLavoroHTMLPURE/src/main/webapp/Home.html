@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+     <link rel="stylesheet" type="text/css" href="css/mystyle.css">
+</head>
+<body>
+
+    <a class="logout-link" href="GetLoginServlet">Logout</a>
+   
+    <form action="NewGroupServlet" method="get">
+        <h2>Nuovo Gruppo</h2>
+        
+        <input type="text" name="groupName" placeholder="Titolo" required />
+        <input type="number" name="minPartecipants" placeholder="Minimo numero di partecipanti" min="2" required />
+        <input type="number" name="maxPartecipants" placeholder="Massimo numero di partecipanti" min="2" required />
+        <input type="number" name="periodActivity" placeholder="Periodo di attivita in giorni" min="1" required />
+        <button type="submit">Crea Gruppo</button>
+        <p class="error-message" th:if="${invalidNumbers}">Inserimento non valido!</p>
+        <p class="error-message" th:if="${emptyField}">Riempi tutti i campi!</p>
+    </form>
+    <div class="table-container">
+    <table id="grpInv">
+        <thead>
+            <tr>
+                <th>Inviti</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="group : ${groups}">
+                <td><a th:href="@{/GetGroupDetails(id=${group.id}, userId=${userIdValue})}" th:text="${group.title}"></a></td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+    <div class="table-container">
+    <table id=grpCrt>
+        <thead>
+            <tr>
+                <th>Gruppi Creati</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="group : ${myGroups}">
+                <td><a th:href="@{/GetGroupDetails(id=${group.id}, userId=${userIdValue})}" th:text="${group.title}"></a></td>
+            </tr>
+        </tbody>
+    </table>
+     <p class="error-message" th:if="${erroreGenerale}">Errore nel server!</p>
+    </div>
+</body>
+</html>

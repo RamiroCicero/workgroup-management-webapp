@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>New Group</title>
+<script src="selectionManager.js" charset="utf-8" defer></script>
+<script src="utils.js" charset="utf-8" defer></script>
+<script src="newGroup.js" charset="utf-8" defer></script>
+<script src="showGroups.js" charset="utf-8" defer></script>
+<script src="Drag&Drop.js" charset="utf-8" defer></script>
+
+
+
+<link rel="stylesheet" type="text/css" href="css/mystyle.css">
+
+
+</head>
+<body>
+
+	<a class="logout-link" href="Login.html">Logout</a>
+
+
+	<div class="modal fade" id="myModal" tabindex="-1" role="dialog"
+		aria-labelledby="Modal" aria-hidden="true" style="display: none;">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+
+					<button type="button" class="close" data-dismiss="modal"
+						aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body">
+					<div class="table-container">
+						<!-- Qui verrà aggiunta la tabella dal servlet -->
+						<table id="userTable" class="table">
+							<thead>
+								<tr>
+
+									<th>Nome</th>
+									<th>Cognome</th>
+									<td></td>
+									<td style="display: none;"></td>
+								</tr>
+							</thead>
+							<tbody>
+
+								<!-- Qui verranno aggiunti gli utenti -->
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<input type="button" class="btn btn-primary" id="inviaBtn"
+						value="Invia" /> <input type="button" class="btn btn-secondary"
+						id="CancellBtn" value="Cancella" />
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<form action="#" id="newGroupForm">
+		<h2>Nuovo Gruppo</h2>
+
+		<input type="text" name="groupName" placeholder="Titolo Gruppo"
+			required /> <input type="number" name="minPartecipants"
+			placeholder="Minimo numero di partecipanti" min="2" required /> <input
+			type="number" name="maxPartecipants"
+			placeholder="Massimo numero di partecipanti" min="2" required /> <input
+			type="number" name="periodActivity"
+			placeholder="Periodo di attività in giorni" required /> <input
+			id="newGroupButton" type="button" value='Crea gruppo' />
+
+		<p id="error-message" class="error-message"></p>
+		<p id="loadGroup"></p>
+	</form>
+	<div class="table-container">
+		<table id="grpInv">
+			<thead>
+				<tr>
+					<th>Inviti</th>
+					<th hidden="true">Id</th>
+				</tr>
+			</thead>
+			<tbody>
+				<!-- Qui verranno aggiunti gruppi -->
+			</tbody>
+		</table>
+	</div>
+	<div class="table-container">
+		<table id=grpCrt>
+			<thead>
+				<tr>
+					<th>Gruppi Creati</th>
+					<th hidden="true">Id</th>
+				</tr>
+			</thead>
+			<tbody>
+				<!-- Qui verranno aggiunti gruppi -->
+
+			</tbody>
+		</table>
+		<p id="generalError" class="error-message"></p>
+	</div>
+
+	<div style="display: none;" id="container" class="container">
+		<input id='back' value='Indietro' type='button'>
+		<h2>Partecipanti</h2>
+		<div class="table-container">
+			<table id="participants">
+				<thead>
+					<tr>
+						<th>Nome</th>
+						<th>Cognome</th>
+						<th>Id</th>
+					</tr>
+				</thead>
+				<tbody>
+					<!-- Qui verranno aggiunti gli utenti partecipanti al gruppo -->
+				</tbody>
+			</table>
+		</div>
+		<p id="prt-error" class="error-message"></p>
+		<p id="rmvSucc"></p>
+
+		<h2>Dettagli Gruppo</h2>
+		<table id="details">
+			<thead>
+				<tr>
+					<th>Group ID</th>
+					<th>Username Creatore Gruppo</th>
+					<th>Titolo</th>
+					<th>Data di Creazione</th>
+					<th>Durata Attività</th>
+					<th>Minimo Numero di Partecipanti</th>
+					<th>Massimo Numero di Partecipanti</th>
+				</tr>
+			</thead>
+			<tbody>
+				<!-- Qui verranno aggiunti i dettagli del gruppo -->
+			</tbody>
+		</table>
+		<div id="trash-can">
+			<img src="Cestino.jpg" alt="Cestino" id="trash-can-image">
+		</div>
+	</div>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+@charset "ISO-8859-1";
+
+body {
+	font-family: Arial, sans-serif;
+	background-color: #f0f0f0;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 100vh;
+}
+
+form {
+	margin: 40px;
+	background-color: #fff;
+	padding: 20px;
+	border-radius: 8px;
+	box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+	text-align: center;
+	width: 300px;
+}
+
+input[type="button"], input[type="number"], input[type="text"], input[type="password"],
+	input[type="email"] {
+	width: calc(100% - 22px);
+	padding: 10px;
+	margin-bottom: 15px;
+	border: 1px solid #ccc;
+	border-radius: 5px;
+	box-sizing: border-box;
+}
+
+input[type="button"] {
+	background-color: #007bff;
+	color: #fff;
+	border: none;
+	padding: 10px 20px;
+	border-radius: 5px;
+	margin-top: 15px;
+	cursor: pointer;
+}
+
+button[type="submit"]:hover {
+	background-color: #0056b3;
+}
+
+.error-message {
+	color: red;
+	font-size: 14px;
+	margin-bottom: 10px;
+	font-style: italic;
+}
+
+table {
+	margin: 40px;
+	border-collapse: collapse;
+	width: 15%;
+	margin-bottom: 15px;
+	justify-content: center;
+	align-items: center;
+}
+
+th, td {
+	border: 1px solid #ddd;
+	padding: 8px;
+	text-align: left;
+}
+
+th {
+	background-color: #f2f2f2;
+}
+
+tr:nth-child(even) {
+	background-color: #f2f2f2;
+}
+
+.logout-link {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	background-color: red;
+	color: rgb(255, 255, 255);
+	border: none;
+	padding: 10px 20px;
+	border-radius: 5px;
+	cursor: pointer;
+}
+
+.clickable {
+	cursor: pointer;
+}
+
+.logout-link:hover {
+	text-decoration: none;
+}
+
+.container {
+	text-align: center;
+}
+
+.container table {
+	margin: 0 auto;
+	margin-bottom: 20px;
+	width: 80%;
+	border-collapse: collapse;
+}
+
+.container th, .container td {
+	border: 1px solid #ddd;
+	padding: 8px;
+}
+
+.container th {
+	background-color: #f2f2f2;
+	text-align: center;
+}
+
+.selected {
+	background-color: #f0f0f0;
+}
+
+h1 {
+	font-family: 'Dhrifted', Arial, sans-serif;
+	color: black;
+	font-size: 25px;
+	font-weight: bold;
+	margin-bottom: 20px;
+}
+
+h2 {
+	font-family: 'Dhrifted', Arial, sans-serif;
+	color: grey;
+	font-size: 20px;
+	font-weight: bold;
+	margin-bottom: 20px;
+}
+
+p {
+	font-size: 14px;
+	color: black;
+	margin-bottom: 20px;
+}
+
+.buttons-container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+button {
+	background-color: #007bff;
+	color: #fff;
+	border: none;
+	padding: 10px 20px;
+	border-radius: 5px;
+	margin-top: 15px;
+	cursor: pointer;
+}
+
+.registration-button {
+	background-color: #fff;
+	color: #007bff;
+	border: 2px solid #007bff;
+	padding: 20px;
+}
+
+.registration-button:hover {
+	background-color: #f0f0f0;
+}
+
+#imgGruppiLavoro {
+	width: 100px;
+}
+
+#trash-can img {
+	width: 48px;
+	height: 48px;
+}
+
+.table-container {
+	max-height: 500px;
+	overflow-y: auto;
+	display: flex;
+	gap: 20px;
+}
+
+.table-container table {
+	margin-top: 10px;
+	width: 100%;
+	table-layout: fixed;
+	flex: 1;
+	min-width: 300px;
+}
+
+#details {
+	flex: 1;
+	table-layout: fixed;
+	width: 800px;
+}
+
+#participants {
+	flex: 1;
+	table-layout: fixed;
+	width: 800px;
+}
+
+#userTable {
+	flex: 1;
+	table-layout: fixed;
+	width: 500px;
+}
+
+#grpInv {
+	flex: 1;
+	overflow-y: auto;
+	table-layout: fixed;
+	width: 500px;
+}
+
+#grpCrt {
+	flex: 1;
+	overflow-y: auto;
+	table-layout: fixed;
+	width: 500px;
+}

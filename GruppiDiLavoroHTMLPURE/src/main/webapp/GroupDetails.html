@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>GROUP DETAILS</title>
+<link rel="stylesheet" type="text/css" href="css/mystyle.css">
+</head>
+<body id="groupDetails">
+
+
+<div id = "partecipantsTable">
+		<h2 >Partecipanti</h2>
+		
+		<table >
+			<thead>
+				<tr>
+					<th>Nome</th>
+					<th>Cognome</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="person : ${users}">
+					<td th:text="${person.name}"></td>
+					<td th:text="${person.surname}"></td>
+				</tr>
+			</tbody>
+		</table>
+	
+</div>
+	
+		<h2>Dettagli Gruppo</h2>
+		<table>
+			<thead>
+
+				<tr>
+					<th>Group ID</th>
+					<th>Username del Creatore</th>
+					<th>Titolo</th>
+					<th>Data di Creazione</th>
+					<th>Durata attivita</th>
+					<th>Minimo numero di partecipanti</th>
+					<th>Massimo numero di partecipanti</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:object="group">
+					<td th:text="${group.group_id}"></td>
+					<td th:text="${group.creatorUsername}"></td>
+					<td th:text="${group.title}"></td>
+					<td th:text="${group.date}"></td>
+					<td th:text="${group.duration}"></td>
+					<td th:text="${group.maxParticipants}"></td>
+					<td th:text="${group.minParticipants}"></td>
+				</tr>
+			</tbody>
+		</table>
+
+
+
+	<div class="center-button bottom-button">
+		<form action="BackHomeServlet" method="post">
+			<input type="hidden" name="userId" th:value="${userIdValue}" />
+			<button type="submit">Ritorna alla HomePage</button>
+		</form>
+	</div>
+</body>
+</html>

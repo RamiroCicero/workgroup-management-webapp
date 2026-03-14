@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+     <link rel="stylesheet" type="text/css" href="css/mystyle.css">
+</head>
+<body>
+    <form action="PostLoginServlet" method="post">
+    <img id = "imgGruppiLavoro"
+			src="GruppiDiLavoro.jpg">
+		<h1>GESTORE GRUPPI DI LAVORO</h1>
+        <h2>Login</h2> 
+        <input type="text" name="username" placeholder="Username" required />
+        <input type="password" name="password" placeholder="Password" required/>
+        <a class="registration-link" href="GetRegistrationServlet">REGISTRATI</a>
+        <br></br>
+        <button type="submit">INVIA</button>
+        <p class="text" th:if="${registrationSuccessfully}">Registrazione Completata</p>
+        <p class="error-message" th:if="${emptyField}">Riempi tutti i campi!</p>
+        <p class="error-message" th:if="${notPresent}">Username e/o Password errati</p>
+    </form>
+</body>
+</html>

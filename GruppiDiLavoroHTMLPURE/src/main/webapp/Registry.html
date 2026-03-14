@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>REGISTRY</title>
+     <link rel="stylesheet" type="text/css" href="css/mystyle.css">
+</head>
+<body>
+
+	<div class="invite-button-container">
+		<form action="PostGroupServlet" method="post">
+		<div id="users-container">
+			<table id="userTable">
+				<thead>
+					<tr>
+						<th></th>
+						<th>Nome</th>
+						<th>Cognome</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="user : ${users}">
+						<td><input type="checkbox" name="selectedUsers"
+							th:value="${user.id}" th:checked="${user.isSelected}" /></td>
+						<td th:text="${user.name}"></td>
+						<td th:text="${user.surname}"></td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			
+				
+				
+				
+		
+				<br></br>
+			<button class="invite-button" type="submit">Invita</button>
+			<p class="error-message" th:if="${minError}">Troppi pochi utenti selezionati, aggiungerne almeno <span th:text="${remaining}"></span></p>
+			<p class="error-message" th:if="${maxError}">Troppi utenti selezionati, eliminarne almeno <span th:text="${tooMuch}"></span></p>
+		</form>
+	</div>
+</body>
+</html>
